@@ -1,0 +1,320 @@
+/* ================= The Dome — Retro Hero Theme (Classic Retro fonts) ================= */
+
+/* Google fonts are loaded in the HTML files */
+:root{
+  --navy:#071822;
+  --gold:#c9a36b;
+  --ivory:#f6f2e8;
+  --bronze:#7a5c45;
+  --muted:#b9ac9e;
+  --card:#0f1b20;
+  --glass: rgba(246,242,232,0.04);
+  --maxw:1200px;
+  --radius:12px;
+}
+
+/* Reset + base */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Cormorant Garamond", serif;
+  background: linear-gradient(180deg,var(--navy), #051216);
+  color:var(--ivory);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+}
+a{color:var(--gold);text-decoration:none;transition:all .2s ease}
+.container{max-width:var(--maxw);margin:0 auto;padding:28px}
+
+/* Header / Nav */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:linear-gradient(180deg, rgba(5,8,10,0.6), rgba(5,8,10,0.45));
+  border-bottom:1px solid rgba(201,163,107,0.06);
+  backdrop-filter: blur(6px);
+}
+.nav{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;gap:12px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:64px;width:auto;border-radius:8px;box-shadow:0 10px 30px rgba(2,4,6,0.6)}
+.brand .title{font-family:"Playfair Display", serif;font-size:18px;color:var(--gold);font-weight:700}
+.nav-links{display:flex;gap:16px;align-items:center}
+.nav-links a{color:var(--muted);font-weight:600;padding:8px 10px;border-radius:8px;text-transform:uppercase;letter-spacing:0.06em}
+.nav-links a:hover,.nav-links a.active{color:var(--ivory);background:rgba(255,255,255,0.02)}
+.cta{background:linear-gradient(180deg,var(--gold), #b78f41);padding:10px 14px;border-radius:12px;color:#081214;font-weight:700;box-shadow:0 12px 32px rgba(183,143,65,0.12)}
+
+/* HERO (focus) */
+.hero{
+  position:relative;
+  min-height:78vh;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ivory);text-align:center;
+  background: url('birds-eye-view.jpg') center/cover no-repeat fixed;
+}
+.hero::after{
+  content:"";
+  position:absolute;inset:0;background:linear-gradient(180deg, rgba(3,5,6,0.55), rgba(3,5,6,0.65));
+}
+.hero-inner{position:relative;z-index:5;max-width:980px;padding:56px 24px}
+.hero .eyebrow{color:var(--gold);font-weight:700;letter-spacing:0.12em;text-transform:uppercase;font-size:13px;margin-bottom:12px}
+.hero h1{font-family:"Playfair Display",serif;font-size:54px;margin:8px 0 12px;line-height:1.02}
+.hero p.lead{color:var(--muted);font-size:18px;margin-bottom:20px;max-width:760px;margin-left:auto;margin-right:auto}
+.hero .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:12px 18px;border-radius:30px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--ivory);font-weight:700;cursor:pointer}
+.btn.primary{background:linear-gradient(180deg,var(--gold), #b78f41);color:#081214;border:none;box-shadow:0 18px 40px rgba(183,143,65,0.12);transform:translateY(0);transition:all .24s ease}
+.btn.primary:hover{transform:translateY(-4px);box-shadow:0 28px 60px rgba(183,143,65,0.18)}
+
+/* Section card */
+.section{margin:40px 0;padding:24px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,0.5)}
+.card h3{font-family:"Playfair Display",serif;color:var(--gold);margin:0 0 8px}
+.muted{color:var(--muted);font-size:15px}
+
+/* History timeline */
+.timeline{display:flex;flex-direction:column;gap:12px}
+.event{display:flex;gap:12px;align-items:flex-start}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--gold);margin-top:8px}
+.event p{margin:0;color:var(--muted)}
+
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gallery-grid img{width:100%;height:auto;object-fit:cover;border-radius:8px;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,0.6);filter:sepia(0.06) contrast(0.96)}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,4,6,0.9);z-index:130;padding:24px}
+.lightbox.show{display:flex}
+.lightbox img{max-width:95%;max-height:85%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,0.85)}
+.lightbox .close{position:absolute;top:18px;right:28px;color:var(--ivory);font-size:22px;cursor:pointer}
+
+/* Blog list */
+.blog-list{display:grid;gap:18px}
+.blog-card{display:flex;gap:14px;align-items:center}
+
+/* Forms */
+.form{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+.form label{display:block;font-weight:600;color:var(--muted);margin-bottom:6px}
+.form input,.form textarea,.form select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(0,0,0,0.15);color:var(--ivory);margin-bottom:12px}
+.form button{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(180deg,var(--gold),#b78f41);border:none;color:#081214;font-weight:700;cursor:pointer}
+
+/* Footer */
+footer{
+    margin-top:40px;padding:28px;border-top:1px solid rgba(201,163,107,0.06);background:linear-gradient(180deg, rgba(3,3,3,0.04), transparent)
+}
+.footer-grid{
+    display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap
+}
+.footer-grid h4{
+    margin:0 0 8px;color:var(--gold)
+}
+.small{
+    font-size:13px;color:var(--muted)
+}
+.divider{
+    height:1px;
+    background:linear-gradient(90deg,transparent,#2c2a29,transparent);margin:18px 0;border-radius:2px;
+}
+
+/* Utilities */
+.center{display:flex;align-items:center;justify-content:center}
+
+/* Responsive */
+@media (max-width:980px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  .brand img{height:54px}
+  .hero h1{font-size:36px}
+}
+@media (max-width:480px){
+  .hero{padding:40px 12px}
+  .hero h1{font-size:28px}
+  .brand img{height:48px}
+  .gallery-grid img{height:120px}
+}
+
+/* ====== History Section ====== */
+.history-section {
+  background-color: #0b1a26;
+  color: #f6f2e8;
+  padding: 100px 8%;
+  text-align: center;
+  border-top: 2px solid #c9a36b33;
+}
+
+.history-header h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.8rem;
+  color: #c9a36b;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.history-header p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  color: #f6f2e8c9;
+  margin-bottom: 60px;
+}
+
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  justify-items: center;
+}
+
+.history-card {
+  background-color: #111b23;
+  border: 1px solid #c9a36b33;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.history-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(201, 163, 107, 0.4);
+}
+
+.history-card img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  filter: sepia(0.6) brightness(0.9) contrast(1.1);
+  transition: filter 0.4s ease;
+}
+
+.history-card:hover img {
+  filter: sepia(0.3) brightness(1) contrast(1.2);
+}
+
+.history-info {
+  padding: 20px;
+}
+
+.history-info h3 {
+  font-family: "Playfair Display", serif;
+  color: #c9a36b;
+  margin-bottom: 10px;
+}
+
+.history-info p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  color: #f6f2e8cc;
+  line-height: 1.5;
+}
+
+/* ====== Goal & Philosophy Section ====== */
+.goal-philosophy {
+  background-color: #0b1a26;
+  color: #f6f2e8;
+  padding: 90px 10%;
+  text-align: center;
+  border-top: 2px solid #c9a36b33;
+}
+
+.goal-philosophy h2 {
+  color: #c9a36b;
+  font-family: "Playfair Display", serif;
+  font-size: 2.3rem;
+  margin-bottom: 15px;
+}
+
+.goal-philosophy p {
+  font-family: "Cormorant Garamond", serif;
+  color: #f6f2e8cc;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto 50px;
+}
+
+.goal-philosophy .philosophy {
+  margin-top: 40px;
+}
+
+/* ===== Retro Menu Page ===== */
+.menu-hero {
+  background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.7)),
+    url('menuuu.jpg') center/cover no-repeat;
+  color: #f6f2e8;
+  text-align: center;
+  padding: 140px 10%;
+}
+
+.menu-hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  color: #d1a154;
+}
+
+.menu-hero p {
+  color: #f6f2e8cc;
+  font-size: 1.1rem;
+  margin-top: 10px;
+}
+
+.menu-gallery {
+  background-color: #0b1a26;
+  color: #f6f2e8;
+  padding: 80px 8%;
+}
+
+.menu-category {
+  margin-bottom: 80px;
+}
+
+.menu-category h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.2rem;
+  color: #d1a154;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #d1a15444;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+.menu-item {
+  background-color: #111b23;
+  border-radius: 14px;
+  padding: 15px;
+  text-align: center;
+  border: 1px solid #c9a36b33;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.menu-item img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.menu-item h3 {
+  font-family: "Playfair Display", serif;
+  color: #f6f2e8;
+  font-size: 1.3rem;
+  margin: 10px 0;
+}
+
+.menu-item p {
+  color: #f6f2e8cc;
+  font-size: 0.95rem;
+}
